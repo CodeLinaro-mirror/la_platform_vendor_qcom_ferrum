@@ -21,6 +21,11 @@
 -->
 
 <resources>
+   <!-- Disable KeyguardService -->
+   <bool name="config_enableKeyguardService">false</bool>
+
+   <!-- When true, show charging animation -->
+   <bool name="config_show_battery_charging_anim">false</bool>
     <!-- string that specifies the package name of SLC[Subsidy Lock Client] -->
     <string name="config_slc_package_name" translatable="false">com.rjio.slc</string>
 </resources>

@@ -120,7 +120,7 @@ persist.audio.fluence.voicerec=false
 persist.audio.fluence.speaker=true
 #Set for msm8909
 tunnel.audio.encode = false
-ro.config.low_ram=false
+ro.config.low_ram=true
 #Buffer size in kbytes for compress offload playback
 audio.offload.buffer.size.kb=64
 #Minimum duration for offload playback in secs
@@ -199,3 +199,32 @@ ro.sys.fw.bservice_age=5000
 
 #set device emmc size
 ro.emmc_size=8GB
+
+#DPI change for 8909 wearables
+ro.sf.lcd_density=160
+#Disable sensors
+ro.qti.sdk.sensors.gestures=false
+ro.qti.sensors.scrn_ortn=false
+ro.qti.sensors.facing=false
+ro.qti.sensors.tilt=false
+ro.qti.sensors.tilt_detector=false
+ro.qti.sensors.tap=false
+
+#Enable WearQSTA
+ro.sensors.wearqstp=1
+
+#WearQSTA Wakelock by default disabled
+ro.sensors.wearqstp.lock=0
+
+#Enable sensors
+ro.qti.sensors.qheart=true
+ro.qti.sensors.wrist_tilt=true
+
+#reduce background apps limit to 16 on wearables
+ro.sys.fw.bg_apps_limit=16
+
+#Enable delay service restart
+ro.am.reschedule_service=true
+
+#Enable feedback driven core_ctl
+ro.qti.userspacectl=true
