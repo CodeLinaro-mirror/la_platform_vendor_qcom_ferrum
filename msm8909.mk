@@ -62,7 +62,9 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapgrowthlimit=128m \
-       dalvik.vm.heapminfree=6m
+       dalvik.vm.heapminfree=6m \
+       ro.config.low_ram=true
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8909
@@ -136,7 +138,7 @@ PRODUCT_PACKAGES += wcnss_service
 
 #wlan driver
 PRODUCT_COPY_FILES += \
-    device/qcom/msm8909/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
+    device/qcom/msm8909/WCNSS_qcom_cfg.ini:vendor/etc/wifi/WCNSS_qcom_cfg.ini \
     device/qcom/msm8909/WCNSS_wlan_dictionary.dat:persist/WCNSS_wlan_dictionary.dat \
     device/qcom/msm8909/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin
 
@@ -217,7 +219,7 @@ PRODUCT_PACKAGES += \
 
 #Enable QTI KEYMASTER and GATEKEEPER HIDLs
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
-KMGK_USE_QTI_SERVICE := false
+KMGK_USE_QTI_SERVICE := true
 endif
 
 #Enable AOSP KEYMASTER and GATEKEEPER HIDLs
