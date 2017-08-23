@@ -210,3 +210,6 @@ ro.vendor.qti.sys.fw.bservice_age=5000
 ro.emmc_size=8GB
 qemu.hw.mainkeys=0
 persist.media.treble_omx=false
+
+#Split A2DP
+persist.bt.enable.splita2dp=false
