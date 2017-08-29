@@ -32,5 +32,5 @@ on fs
     mount ubifs  mtd@userdata /data     nosuid nodev wait bulk_read
     mount ubifs  mtd@cache    /cache    nosuid nodev wait
     mount ubifs  mtd@persist  /persist  nosuid nodev wait
-    exec /init.qcom.modem_ubi_mount.sh
+    #exec /init.qcom.modem_ubi_mount.sh
     trigger nonencrypted
