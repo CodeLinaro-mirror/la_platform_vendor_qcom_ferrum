@@ -21,10 +21,8 @@ DEVICE_PROVISIONED=1
 #
 ro.telephony.default_network=22,20
 
-
 #Enable Camera1 API for VT calls
 persist.vendor.qti.telephony.vt_cam_interface=1
-
 
 debug.sf.hw=1
 debug.egl.hw=1
@@ -198,8 +196,8 @@ ro.vendor.qti.config.zram=true
 ro.cutoff_voltage_mv=3200
 
 #min/max cpu in core control
-ro.core_ctl_min_cpu=2
-ro.core_ctl_max_cpu=4
+ro.vendor.qti.core_ctl_min_cpu=2
+ro.vendor.qti.core_ctl_max_cpu=4
 
 #Enable B service adj transition by default
 ro.vendor.qti.sys.fw.bservice_enable=true
@@ -209,7 +207,6 @@ ro.vendor.qti.sys.fw.bservice_age=5000
 #set device emmc size
 ro.emmc_size=8GB
 qemu.hw.mainkeys=0
-persist.media.treble_omx=false
 
 #Split A2DP
 persist.bt.enable.splita2dp=false

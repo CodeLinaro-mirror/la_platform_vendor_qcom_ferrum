@@ -211,7 +211,7 @@ service imsrcsservice /system/vendor/bin/imsrcsd
 
 on property:vendor.ims.DATA_DAEMON_STATUS=1
     start ims_rtp_daemon
-    start imsrcsservice
+#    start imsrcsservice
 
 service touch /system/bin/sh /system/etc/init.qti.synaptics_dsx_qhd.sh
    class late_start
