@@ -11,11 +11,12 @@ endif #TARGET_USES_QCOM_BSP
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_64/overlay
 TARGET_USES_NQ_NFC := true
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
+
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
