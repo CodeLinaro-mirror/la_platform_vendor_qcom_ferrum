@@ -81,6 +81,10 @@ TARGET_USES_UNCOMPRESSED_KERNEL := false
 BOARD_KERNEL_2KPAGESIZE := 2048
 BOARD_KERNEL_2KSPARESIZE := 64
 
+# Support to build images for 4K NAND page
+BOARD_KERNEL_4KPAGESIZE := 4096
+BOARD_KERNEL_4KSPARESIZE := 64
+
 # Shader cache config options
 # Maximum size of the  GLES Shaders that can be cached for reuse.
 # Increase the size if shaders of size greater than 12KB are used.
