@@ -190,3 +190,6 @@ ro.core_ctl_max_cpu=4
 ro.sys.fw.bservice_enable=true
 ro.sys.fw.bservice_limit=5
 ro.sys.fw.bservice_age=5000
+
+#property to select 3/6 MICS
+ro.qc.sdk.fwk.mic_support=6
