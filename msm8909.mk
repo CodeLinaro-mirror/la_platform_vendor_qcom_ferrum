@@ -96,7 +96,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += qcom.fmradio
 
 PRODUCT_BOOT_JARS += tcmiface
-PRODUCT_BOOT_JARS += qcmediaplayer
+#PRODUCT_BOOT_JARS += qcmediaplayer
 
 # QTI extended functionality of android telephony.
 # Required for MSIM manual provisioning and other related features.

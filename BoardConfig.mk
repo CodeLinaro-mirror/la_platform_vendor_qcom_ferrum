@@ -169,8 +169,8 @@ TARGET_HW_KEYMASTER_V03 := false
 
 BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 
-WITH_DEXPREOPT := false
-ifneq ($(TARGET_BUILD_VARIANT),user)
-  # Retain classes.dex in APK's for non-user builds
-  DEX_PREOPT_DEFAULT := nostripping
+ifeq ($(HOST_OS),linux)
+    ifeq ($(WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY),)
+      WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
+    endif
 endif
