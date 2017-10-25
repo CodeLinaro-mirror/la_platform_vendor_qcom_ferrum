@@ -239,3 +239,6 @@ $(call inherit-product, build/target/product/go_defaults.mk)
 #TBD
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
+
+# Reduces GC frequency of foreground apps by 50%
+PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
