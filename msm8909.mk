@@ -237,3 +237,10 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
+
+# Inherit Go default properties, sets is-low-ram-device flag etc.
+$(call inherit-product, build/target/product/go_defaults.mk)
+
+#TBD
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+$(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
