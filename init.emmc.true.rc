@@ -38,6 +38,13 @@ on fs
     # these partition flashed on the device. Failure to mount any partition in fstab file
     # results in failure to launch late-start class.
 
+    # Since usbmsc mount point is within data,
+    # move mount of usbmsc out of fstab so that
+    # usbmsc mount is attempted only after /data is properly mounted.
+    wait /dev/block/bootdevice/by-name/usbmsc
+    mkdir /data/usbmsc_mnt 0777 system system
+    mount ext4 /dev/block/bootdevice/by-name/usbmsc /data/usbmsc_mnt nosuid nodev noatime barrier=1
+
     wait /dev/block/bootdevice/by-name/cache
     mount ext4 /dev/block/bootdevice/by-name/cache /cache nosuid nodev barrier=1
 
