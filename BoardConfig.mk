@@ -176,3 +176,5 @@ ifeq ($(HOST_OS),linux)
       WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := true
     endif
 endif
+
+TARGET_HAS_LOW_RAM := true
