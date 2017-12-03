@@ -177,4 +177,3 @@ ifeq ($(HOST_OS),linux)
     endif
 endif
 
-TARGET_HAS_LOW_RAM := true
