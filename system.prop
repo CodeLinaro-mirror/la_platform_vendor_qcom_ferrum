@@ -166,6 +166,9 @@ sys.audio.init=false
 #property to enable DS2 dap
 vendor.audio.dolby.ds2.enabled=true
 
+#property to enable audio HAL server
+persist.vendor.audio.qas.enabled=false
+
 #property to change touch screen resolution
 persist.sys.synaptics_dsx.qhd=false
 
