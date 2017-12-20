@@ -1,4 +1,3 @@
-
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
@@ -11,12 +10,12 @@ endif #TARGET_USES_QCOM_BSP
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_64/overlay
 TARGET_USES_NQ_NFC := true
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
 
+DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8909/overlay-go
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := true
@@ -47,7 +46,7 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
 # media_profiles and media_codecs xmls for msm8909
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 PRODUCT_COPY_FILES += device/qcom/msm8909/media/media_profiles_8909.xml:system/etc/media_profiles.xml \
-                      device/qcom/msm8909/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
+                      device/qcom/msm8909/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
                       device/qcom/msm8909/media/media_codecs_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
                       device/qcom/msm8909/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml
 endif
@@ -60,9 +59,12 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8909/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
 PRODUCT_PROPERTY_OVERRIDES += \
+    vendor.vidc.disable.split.mode=1
+
+PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m \
-       ro.config.low_ram=true
+       ro.config.low_ram=false
 
 $(call inherit-product, device/qcom/common/common.mk)
 
@@ -85,13 +87,17 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
 
+PRODUCT_PACKAGES += \
+    libandroid_net \
+    libandroid_net_32
+
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8909/msm8909.mk
 
 PRODUCT_BOOT_JARS += qcom.fmradio
 
 PRODUCT_BOOT_JARS += tcmiface
-PRODUCT_BOOT_JARS += qcmediaplayer
+#PRODUCT_BOOT_JARS += qcmediaplayer
 
 # QTI extended functionality of android telephony.
 # Required for MSIM manual provisioning and other related features.
@@ -182,8 +188,7 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-service \
 
 # Defined the locales
-PRODUCT_LOCALES += th_TH vi_VN tl_PH hi_IN ar_EG ru_RU tr_TR pt_BR bn_IN mr_IN ta_IN te_IN zh_HK \
-        in_ID my_MM km_KH sw_KE uk_UA pl_PL sr_RS sl_SI fa_IR kn_IN ml_IN ur_IN gu_IN or_IN en_ZA zh_CN
+PRODUCT_LOCALES := en_US
 
 # When can normal compile this module,  need module owner enable below commands
 # Add the overlay path
@@ -205,15 +210,11 @@ PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
                     android.hardware.health@1.0-service \
                     libhealthd.msm
 #Supports verity
-PRODUCT_SUPPORTS_VERITY := false
+PRODUCT_SUPPORTS_VERITY := true
 
 PRODUCT_PACKAGES += \
     vendor.display.color@1.0-service \
     vendor.display.color@1.0-impl
-
-# Fingerprint feature
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.fingerprint.xml:system/etc/permissions/android.hardware.fingerprint.xml \
 
 # Power
 PRODUCT_PACKAGES += \
@@ -232,3 +233,13 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
+
+# Inherit Go default properties, sets is-low-ram-device flag etc.
+$(call inherit-product, build/target/product/go_defaults.mk)
+
+#TBD
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+$(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
+
+# Reduces GC frequency of foreground apps by 50%
+PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
