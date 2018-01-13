@@ -96,6 +96,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 endif
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sdm.support_writeback=0
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8909
