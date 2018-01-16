@@ -201,7 +201,7 @@ on property:vendor.ims.QMI_DAEMON_STATUS=1
 service ims_rtp_daemon /system/vendor/bin/ims_rtp_daemon
    class main
    user system
-   group radio diag inet log
+   group radio diag log inet
    disabled
 
 service vendor.imsrcsservice /system/vendor/bin/imsrcsd
