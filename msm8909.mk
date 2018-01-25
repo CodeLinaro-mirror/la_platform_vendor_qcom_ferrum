@@ -64,8 +64,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapgrowthlimit=128m \
-       dalvik.vm.heapminfree=6m \
-       ro.config.low_ram=false
+       dalvik.vm.heapminfree=6m
 
 $(call inherit-product, device/qcom/common/common.mk)
 
@@ -98,7 +97,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += qcom.fmradio
 
 PRODUCT_BOOT_JARS += tcmiface
-#PRODUCT_BOOT_JARS += qcmediaplayer
+PRODUCT_BOOT_JARS += qcmediaplayer
 
 # QTI extended functionality of android telephony.
 # Required for MSIM manual provisioning and other related features.
@@ -234,13 +233,3 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
-
-# Inherit Go default properties, sets is-low-ram-device flag etc.
-$(call inherit-product, build/target/product/go_defaults.mk)
-
-#TBD
-PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
-$(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
-
-# Reduces GC frequency of foreground apps by 50%
-PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
