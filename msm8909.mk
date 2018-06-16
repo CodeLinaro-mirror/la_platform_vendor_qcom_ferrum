@@ -1,4 +1,3 @@
-
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
@@ -11,11 +10,12 @@ endif #TARGET_USES_QCOM_BSP
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_64/overlay
 TARGET_USES_NQ_NFC := true
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
+
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
@@ -37,6 +37,8 @@ PRODUCT_PACKAGES += \
 TARGET_USES_MEDIA_EXTENSIONS := true
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
+
+TARGET_USES_LEGACY_CAMERA_HAL := true
 
 # Camera configuration file. Shared by passthrough/binderized camera HAL
 PRODUCT_PACKAGES += camera.device@1.0-impl
@@ -65,8 +67,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapgrowthlimit=128m \
-       dalvik.vm.heapminfree=6m \
-       ro.config.low_ram=false
+       dalvik.vm.heapminfree=6m
 
 $(call inherit-product, device/qcom/common/common.mk)
 
@@ -190,8 +191,7 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator@1.0-service \
 
 # Defined the locales
-PRODUCT_LOCALES += th_TH vi_VN tl_PH hi_IN ar_EG ru_RU tr_TR pt_BR bn_IN mr_IN ta_IN te_IN zh_HK \
-        in_ID my_MM km_KH sw_KE uk_UA pl_PL sr_RS sl_SI fa_IR kn_IN ml_IN ur_IN gu_IN or_IN en_ZA zh_CN
+PRODUCT_LOCALES := en_US
 
 # When can normal compile this module,  need module owner enable below commands
 # Add the overlay path
