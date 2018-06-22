@@ -171,6 +171,7 @@ LOCAL_MODULE_PATH  := $(TARGET_OUT_ETC)/hostapd
 LOCAL_SRC_FILES    := hostapd.deny
 include $(BUILD_PREBUILT)
 
+ifneq ($(SD212_SOM_SUPPORT), true)
 #Create symbolic links
 $(shell mkdir -p $(TARGET_OUT_VENDOR)/firmware/wlan/prima; \
         ln -sf /persist/WCNSS_qcom_wlan_nv.bin \
@@ -179,6 +180,7 @@ $(shell mkdir -p $(TARGET_OUT_VENDOR)/firmware/wlan/prima; \
 	$(TARGET_OUT_VENDOR)/firmware/wlan/prima/WCNSS_wlan_dictionary.dat; \
         ln -sf /data/misc/wifi/WCNSS_qcom_cfg.ini \
 	$(TARGET_OUT_VENDOR)/firmware/wlan/prima/WCNSS_qcom_cfg.ini)
+endif
 endif
 
 #----------------------------------------------------------------------
