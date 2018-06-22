@@ -34,6 +34,10 @@ TARGET_DISABLE_DASH := true
 -include $(QCPATH)/common/msm8909/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 
+ifeq ($(SD212_SOM_SUPPORT),true)
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/msm8909/bluetooth_iot_overlay
+endif
+
 # set the cryptfs_hw directory path
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 
