@@ -7,6 +7,9 @@ ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
 endif #TARGET_USES_QCOM_BSP
 
+#For targets which donot support vulkan
+TARGET_NOT_SUPPORT_VULKAN :=true
+
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
@@ -16,6 +19,9 @@ TARGET_USES_QTIC := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay
+ifeq ($(SD212_SOM_SUPPORT),true)
+DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8909/bluetooth_iot_overlay
+endif
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
@@ -68,6 +74,26 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m
+
+ifeq ($(SD212_SOM_SUPPORT),true)
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        qcom.bluetooth.soc=naples_uart \
+        ro.bluetooth.emb_wp_mode=false \
+        ro.bluetooth.wipower=false
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.service.bt.hfp.client=true \
+        persist.service.bt.a2dp.sink=true \
+        persist.service.bt.avrcp.controller=true
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.service.bt.isiotproduct=true
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        ro.vendor.at_library=libqti-at.so
+
+endif
 
 $(call inherit-product, device/qcom/common/common.mk)
 
