@@ -4,6 +4,8 @@ TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
+# Add flag to include QSService
+TARGET_USES_QSSERVICE := true
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
 endif #TARGET_USES_QCOM_BSP
@@ -11,11 +13,12 @@ endif #TARGET_USES_QCOM_BSP
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8937_64/overlay
 TARGET_USES_NQ_NFC := true
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
+
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay-go
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
