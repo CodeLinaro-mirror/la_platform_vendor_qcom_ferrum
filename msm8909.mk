@@ -240,3 +240,10 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
+
+# Add atel property
+PRODUCT_PROPERTY_OVERRIDES += persist.radio.atel.carrier=405854
+
+# Add subscription property
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.cne.subscription_aware=0
