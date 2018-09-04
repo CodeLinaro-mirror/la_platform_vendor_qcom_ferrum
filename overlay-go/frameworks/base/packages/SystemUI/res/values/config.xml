@@ -38,4 +38,7 @@
     <!-- When true,show the AutoBrightness checkbox -->
     <bool name="config_show_auto_brightness">true</bool>
 
+    <!-- Show voice affordance on Keyguard -->
+    <bool name="config_keyguardShowVoiceAffordance">false</bool>
+
 </resources>
