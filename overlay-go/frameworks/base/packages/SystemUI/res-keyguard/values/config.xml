@@ -34,4 +34,6 @@
     <!-- Whether to show no sim on CarrierText for India RJIL -->
     <bool name="config_carrier_display_no_sim">true</bool>
 
+    <!-- string that specifies the package name of SLC[Subsidy Lock Client] -->
+    <string name="config_slc_package_name" translatable="false">com.rjio.slc</string>
 </resources>
