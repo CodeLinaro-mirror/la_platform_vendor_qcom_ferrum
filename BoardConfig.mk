@@ -17,6 +17,10 @@
 # Product-specific compile-time definitions.
 #
 
+ifeq ($(SD212_SOM_SUPPORT),true)
+  TARGET_HAS_NO_DISPLAY := true
+endif
+
 ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
 endif
