@@ -3,6 +3,8 @@ TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
+# Add flag to include QSService
+TARGET_USES_QSSERVICE := true
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
 endif #TARGET_USES_QCOM_BSP
@@ -124,7 +126,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.compass.xml:system/etc/permissions/android.hardware.sensor.compass.xml \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:system/etc/permissions/android.hardware.sensor.gyroscope.xml \
     frameworks/native/data/etc/android.hardware.sensor.light.xml:system/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
+    frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:system/etc/permissions/android.hardware.wifi.passpoint.xml
 
 #fstab.qcom
 #PRODUCT_PACKAGES += fstab.qcom
@@ -236,3 +239,10 @@ PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
                     android.hardware.keymaster@3.0-impl \
                     android.hardware.keymaster@3.0-service
 endif
+
+# Add atel property
+PRODUCT_PROPERTY_OVERRIDES += persist.radio.atel.carrier=405854
+
+# Add subscription property
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.cne.subscription_aware=0
