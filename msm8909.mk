@@ -18,7 +18,7 @@ TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
 
-DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay-go
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
