@@ -18,7 +18,7 @@
 <profiles xmlns:launcher="http://schemas.android.com/apk/res-auto/com.android.launcher3" >
 
     <profile
-        launcher:name="Go Device"
+        launcher:name="Non-Go Device"
         launcher:minWidthDps="296"
         launcher:minHeightDps="491.33"
         launcher:numRows="4"
