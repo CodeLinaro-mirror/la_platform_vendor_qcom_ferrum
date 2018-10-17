@@ -22,6 +22,7 @@ endif
 
 ifeq ($(SD212_SOM_SUPPORT),true)
 DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8909/bluetooth_iot_overlay
+BOARD_HAS_ATH_WLAN_AR6320 := true
 endif
 
 # Default vendor configuration.
