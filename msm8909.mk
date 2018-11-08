@@ -21,6 +21,7 @@ endif
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay
 ifeq ($(SD212_SOM_SUPPORT),true)
 DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8909/bluetooth_iot_overlay
+BOARD_HAS_ATH_WLAN_AR6320 := true
 endif
 
 # Default vendor configuration.
@@ -170,15 +171,11 @@ PRODUCT_PACKAGES += libSubSystemShutdown
 PRODUCT_PACKAGES += wcnss_service
 
 #wlan driver
-ifneq ($(SD212_SOM_SUPPORT), true)
 PRODUCT_COPY_FILES += \
     device/qcom/msm8909/WCNSS_qcom_cfg.ini:vendor/etc/wifi/WCNSS_qcom_cfg.ini \
+    device/qcom/msm8909/wlan_config/WCNSS_qcom_cfg.ini:vendor/etc/wifi/WCNSS_qcom_cfg_sdio.ini \
     device/qcom/msm8909/WCNSS_wlan_dictionary.dat:persist/WCNSS_wlan_dictionary.dat \
     device/qcom/msm8909/WCNSS_qcom_wlan_nv.bin:persist/WCNSS_qcom_wlan_nv.bin
-else
-PRODUCT_COPY_FILES += \
-    device/qcom/msm8909/wlan_config/WCNSS_qcom_cfg.ini:system/etc/firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini
-endif
 
 PRODUCT_PACKAGES += \
     wpa_supplicant_overlay.conf \
