@@ -79,7 +79,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 ifeq ($(SD212_SOM_SUPPORT),true)
 
 PRODUCT_PROPERTY_OVERRIDES += \
-        qcom.bluetooth.soc=naples_uart \
         ro.bluetooth.emb_wp_mode=false \
         ro.bluetooth.wipower=false
 
