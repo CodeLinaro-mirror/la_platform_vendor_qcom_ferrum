@@ -97,7 +97,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 endif
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.sdm.support_writeback=0
+    debug.sdm.support_writeback=0 \
+    debug.sf.enable_hwc_vds=1 \
+    debug.sf.latch_unsignaled=1 \
+    debug.sf.disable_backpressure=1 \
+    debug.hwc.dynThreshold=3.1 \
+    sdm.debug.disable_skip_validate=1
 
 $(call inherit-product, device/qcom/common/common.mk)
 
