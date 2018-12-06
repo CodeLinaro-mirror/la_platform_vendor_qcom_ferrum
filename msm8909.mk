@@ -96,6 +96,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 endif
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sdm.support_writeback=0
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8909
@@ -208,6 +211,8 @@ PRODUCT_PACKAGES += \
     android.hardware.light@2.0-service \
     android.hardware.configstore@1.0-service \
     android.hardware.broadcastradio@1.0-impl
+
+TARGET_EXCLUDES_DISPLAY_PP := true
 
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
