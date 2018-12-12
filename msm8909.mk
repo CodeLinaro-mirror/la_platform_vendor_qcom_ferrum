@@ -71,6 +71,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapgrowthlimit=128m \
        dalvik.vm.heapminfree=6m
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.sdm.support_writeback=0
+
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := msm8909
