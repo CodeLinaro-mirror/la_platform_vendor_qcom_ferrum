@@ -22,6 +22,14 @@ DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909/overlay
 ifeq ($(SD212_SOM_SUPPORT),true)
 DEVICE_PACKAGE_OVERLAYS += device/qcom/msm8909/bluetooth_iot_overlay
 BOARD_HAS_ATH_WLAN_AR6320 := true
+BOARD_HAS_QUARTZ := true
+endif
+
+ifeq ($(BOARD_HAS_QUARTZ),true)
+PRODUCT_PACKAGES += \
+    iotd_qz \
+    nb_demo \
+    qca_mgr_daemon
 endif
 
 # Default vendor configuration.
@@ -79,7 +87,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 ifeq ($(SD212_SOM_SUPPORT),true)
 
 PRODUCT_PROPERTY_OVERRIDES += \
-        qcom.bluetooth.soc=naples_uart \
         ro.bluetooth.emb_wp_mode=false \
         ro.bluetooth.wipower=false
 
@@ -150,11 +157,11 @@ PRODUCT_COPY_FILES += \
 
 # Feature definition files for msm8909
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:system/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.compass.xml:system/etc/permissions/android.hardware.sensor.compass.xml \
-    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:system/etc/permissions/android.hardware.sensor.gyroscope.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:system/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml
+    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
+    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml
 
 #fstab.qcom
 #PRODUCT_PACKAGES += fstab.qcom
