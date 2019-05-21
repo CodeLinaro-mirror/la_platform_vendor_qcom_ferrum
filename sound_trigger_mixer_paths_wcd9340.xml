@@ -93,8 +93,17 @@
         <!-- this is to avoid codec mute when device is not enabled first -->
         <ctl name="LOOPBACK Mode" value="ENABLE" />
         <!-- actual device ebable sequence -->
-        <ctl name="DEC1 MUX" value="ADC1" />
-        <ctl name="ADC1 Volume" value="8" />
+        <ctl name="AIF1_CAP Mixer I2S TX6" value="1" />
+        <ctl name="CDC_IF TX6 MUX" value="DEC6" />
+        <ctl name="ADC MUX6" value="AMIC" />
+        <ctl name="AMIC MUX6" value="ADC1" />
+        <ctl name="DEC6 Volume" value="84" />
+        <ctl name="AIF1_CAP Mixer I2S TX7" value="1" />
+        <ctl name="CDC_IF TX7 MUX" value="DEC7" />
+        <ctl name="ADC MUX7" value="AMIC" />
+        <ctl name="AMIC MUX7" value="ADC3" />
+        <ctl name="DEC7 Volume" value="84" />
+
     </path>
 
     <path name="listen-cpe-handset-mic">
@@ -104,4 +113,19 @@
         <ctl name="MAD_INP MUX" value="MAD" />
         <ctl name="MAD_CPE1 Switch" value="1" />
     </path>
+
+   <path name="audio-capture">
+       <ctl name="MultiMedia2 Mixer QUAT_MI2S_TX" value="1" />
+   </path>
+
+    <path name="ec-ref-loopback-mono">
+    </path>
+
+   <path name="ec-ref-audio-capture">
+      <ctl name="MultiMedia9 Mixer QUAT_MI2S_TX" value="1" />
+      <!--Below controls needs to enabled when ec ref support is added-->
+      <!--ctl name="AUDIO_REF_EC_UL1 MUX" value="_RX" />
+      <ctl name="MultiMedia2 Mixer AFE_LOOPBACK_TX" value="1" /-->
+   </path>
+
 </mixer>
