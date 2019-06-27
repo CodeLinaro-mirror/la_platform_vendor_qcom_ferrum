@@ -40,7 +40,7 @@
         <!-- param used to configure backend sample rate, format and channels -->
         <!-- uncomment INT3_MI2S_TX values for internal codec and comment SLIM_0_TX values -->
         <!-- <param backend_port_name="SLIM_0_TX" /> -->
-        <param backend_port_name="QUAT_MI2S_TX" />
+        <param backend_port_name="MI2S_TX" />
         <!-- Param used to match and obtain device backend index -->
         <!-- <param backend_dai_name="SLIMBUS_0_TX" /> -->
         <param backend_dai_name="QUAT_MI2S_TX" />
@@ -81,7 +81,7 @@
         <!-- Profile specific data which the algorithm can support -->
         <param sample_rate="16000" />
         <param bit_width="16" />
-        <param channel_count="1"/>
+        <param channels_count="2"/>
         <!-- adm_cfg_profile should match with the one defined under adm_config -->
         <!-- Set it to NONE if LSM directly connects to AFE -->
         <param adm_cfg_profile="NONE" />
@@ -98,7 +98,6 @@
             <param module_lib="libcapiv2svacnn.so"/>
             <param sample_rate="16000"/>
             <param bit_wdith="16"/>
-            <param channel_count="1"/>
         </arm_ss_usecase>
         <gcs_usecase>
             <param uid="0x1" />

@@ -90,6 +90,14 @@
     </path>
 
     <path name="listen-handset-mic">
+        <ctl name="AIF1_CAP Mixer I2S TX6" value="1" />
+        <ctl name="CDC_IF TX6 MUX" value="DEC6" />
+        <ctl name="ADC MUX6" value="AMIC" />
+        <ctl name="AMIC MUX6" value="ADC3" />
+        <ctl name="DEC6 Volume" value="84" />
+    </path>
+
+    <path name="listen-handset-dmic">
         <!-- this is to avoid codec mute when device is not enabled first -->
         <ctl name="LOOPBACK Mode" value="ENABLE" />
         <!-- actual device ebable sequence -->
@@ -103,7 +111,7 @@
         <ctl name="ADC MUX7" value="AMIC" />
         <ctl name="AMIC MUX7" value="ADC3" />
         <ctl name="DEC7 Volume" value="84" />
-
+        <ctl name="MI2S_TX Channels" value="Two" />
     </path>
 
     <path name="listen-cpe-handset-mic">
