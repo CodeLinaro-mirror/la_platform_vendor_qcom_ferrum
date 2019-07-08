@@ -46,6 +46,7 @@
     <ctl name="LSM7 Port" value="None" />
     <ctl name="LSM8 Port" value="None" />
     <ctl name="QUAT_MI2S_TX LSM Function" value="None" />
+    <ctl name="ADC1 Volume" value="8" />
 
     <path name="listen-voice-wakeup-1">
         <ctl name="QUAT_MI2S_TX LSM Function" value="SWAUDIO" />
@@ -94,7 +95,7 @@
         <ctl name="CDC_IF TX6 MUX" value="DEC6" />
         <ctl name="ADC MUX6" value="AMIC" />
         <ctl name="AMIC MUX6" value="ADC3" />
-        <ctl name="DEC6 Volume" value="84" />
+        <ctl name="ADC1 Volume" value="12" />
     </path>
 
     <path name="listen-handset-dmic">
@@ -105,7 +106,7 @@
         <ctl name="CDC_IF TX6 MUX" value="DEC6" />
         <ctl name="ADC MUX6" value="AMIC" />
         <ctl name="AMIC MUX6" value="ADC1" />
-        <ctl name="DEC6 Volume" value="84" />
+        <ctl name="ADC1 Volume" value="12" />
         <ctl name="AIF1_CAP Mixer I2S TX7" value="1" />
         <ctl name="CDC_IF TX7 MUX" value="DEC7" />
         <ctl name="ADC MUX7" value="AMIC" />
@@ -120,6 +121,7 @@
         <ctl name="MAD_SEL MUX" value="SPE" />
         <ctl name="MAD_INP MUX" value="MAD" />
         <ctl name="MAD_CPE1 Switch" value="1" />
+        <ctl name="ADC1 Volume" value="12" />
     </path>
 
    <path name="audio-capture">
