@@ -200,9 +200,9 @@ $(shell  mkdir -p $(TARGET_OUT_VENDOR)/firmware; \
         $(TARGET_OUT_VENDOR)/firmware/msadp)
 
 #----------------------------------------------------------------------
-# extra images
+# Configs common to AndroidBoard.mk for all targets
 #----------------------------------------------------------------------
-include device/qcom/common/generate_extra_images.mk
+include vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
 
 #----------------------------------------------------------------------
 # pick up additional files for Tiny Android builds
