@@ -91,7 +91,7 @@ persist.data.mode=concurrent
 #system props for time-services
 persist.timed.enable=true
 
-#system prop for Bluetooth SOC type
+#system prop for Bluetooth
 ro.bluetooth.library_name=libbluetooth_qti.so
 
 #
@@ -202,5 +202,3 @@ ro.cutoff_voltage_mv=3200
 ro.emmc_size=8GB
 qemu.hw.mainkeys=0
 
-#Split A2DP
-persist.bt.enable.splita2dp=false
