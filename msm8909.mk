@@ -164,12 +164,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:system/etc/permissions/android.software.midi.xml
 
-#ANT+ stack
-PRODUCT_PACKAGES += \
-AntHalService \
-libantradio \
-antradio_app
-
 # Display/Gralloc
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
